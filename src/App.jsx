@@ -19,6 +19,7 @@ import piraniaWork from "../assets/images/work-showcase/pirania.svg";
 import britoWork from "../assets/images/work-showcase/brito-cortes.svg";
 import bajubitorWork from "../assets/images/work-showcase/bajubitor.svg";
 import casaWork from "../assets/images/work-showcase/casa-sao-luis.svg";
+import bNetworkWork from "../assets/images/work-showcase/b-network.svg";
 
 const featuredWorks = [
   { name: "Acervo Vivo", image: acervoWork, href: "projeto-acervo-vivo.html" },
@@ -32,6 +33,7 @@ const otherWorks = [
   { name: "Casa de São Luís", image: casaWork },
   { name: "Brito Cortes", image: britoWork },
   { name: "Bajubitor Simulator", image: bajubitorWork },
+  { name: "B Network", image: bNetworkWork, contained: true },
 ];
 
 const menuItems = [
@@ -226,7 +228,7 @@ function WorkTile({ item, featured, index }) {
 
   return (
     <Tile
-      className={`showcase-card${featured ? " showcase-card--featured" : ""}${item.wide ? " is-wide" : ""}`}
+      className={`showcase-card${featured ? " showcase-card--featured" : ""}${item.wide ? " is-wide" : ""}${item.contained ? " is-contained" : ""}`}
       aria-label={item.name}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -234,14 +236,27 @@ function WorkTile({ item, featured, index }) {
       transition={{ duration: 0.52, delay: index * 0.055 }}
       {...tileProps}
     >
-      <img src={item.image} alt="" draggable="false" />
+      {item.contained ? (
+        <span className="contained-card"><img src={item.image} alt="" draggable="false" /></span>
+      ) : (
+        <img src={item.image} alt="" draggable="false" />
+      )}
     </Tile>
   );
 }
 
 function WorkShowcaseContent() {
   return (
-    <div className="work-showcase">
+    <>
+      <div className="work-clouds" aria-hidden="true">
+        <img className="work-cloud work-cloud--one" src={cloud} alt="" />
+        <img className="work-cloud work-cloud--two" src={cloud} alt="" />
+        <img className="work-cloud work-cloud--three" src={cloud} alt="" />
+        <img className="work-cloud work-cloud--four" src={cloud} alt="" />
+        <img className="work-cloud work-cloud--five" src={cloud} alt="" />
+      </div>
+
+      <div className="work-showcase">
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -270,7 +285,8 @@ function WorkShowcaseContent() {
             <WorkTile item={item} index={index} key={item.name} />
           ))}
         </div>
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -313,9 +329,12 @@ export default function App() {
           <StoryHero />
 
           <section className="contact-section" id="contato">
-            <p>Tem uma ideia na cabeça?</p>
-            <h2>Vamos simplificar<br />e tirar do papel.</h2>
-            <a href="mailto:eduardosilcos@gmail.com">Fale comigo <ArrowUpRight /></a>
+            <h2>CONTATO</h2>
+            <div className="contact-links">
+              <a href="https://wa.me/5511978472679" target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight /></a>
+              <a href="mailto:eduardosilcos@gmail.com">Email <ArrowUpRight /></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight /></a>
+            </div>
           </section>
         </main>
 
