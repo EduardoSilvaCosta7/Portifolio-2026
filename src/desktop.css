@@ -93,9 +93,6 @@ img { max-width: 100%; }
 .story-cloud--bottom { bottom: -10%; left: -10%; width: 74%; }
 .story-cloud--top { top: -10%; right: -16%; width: 59%; opacity: .93; }
 
-.story-character { position: absolute; z-index: 5; display: block; max-width: none; user-select: none; pointer-events: none; will-change: transform, opacity; }
-.story-character--intro { bottom: 2%; left: 32%; width: 36%; }
-.story-character--statement { bottom: 1%; left: 21%; width: 55%; }
 
 .story-card__grain {
   position: absolute;
@@ -220,8 +217,6 @@ img { max-width: 100%; }
   .story-scene--statement p { font-size: clamp(.65rem, 3.65vw, 1.05rem); line-height: 1.42; }
   .story-cloud--bottom { bottom: -8%; left: -15%; width: 82%; }
   .story-cloud--top { top: -11%; right: -20%; width: 66%; }
-  .story-character--intro { bottom: 1%; left: 30.5%; width: 39%; }
-  .story-character--statement { bottom: 0; left: 18%; width: 61%; }
   .story-hero__label { right: .6rem; }
   .scroll-cue { bottom: max(1rem, env(safe-area-inset-bottom)); }
 

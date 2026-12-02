@@ -9,8 +9,6 @@ import {
 } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import cloud from "../assets/images/cloud.png";
-import introCharacter from "../assets/images/character-intro.svg";
-import statementCharacter from "../assets/images/character-statement.svg";
 import acervoWork from "../assets/images/work-showcase/acervo-vivo.svg";
 import notaeWork from "../assets/images/work-showcase/notae.svg";
 import hackathonWork from "../assets/images/work-showcase/hackathon.svg";
@@ -120,8 +118,6 @@ function StoryHero() {
   const firstY = useTransform(smoothProgress, [0, 0.255, 0.275], [0, 0, -45]);
   const secondOpacity = useTransform(smoothProgress, [0.255, 0.275, 0.56, 0.66], [0, 1, 1, 0]);
   const secondY = useTransform(smoothProgress, [0.255, 0.275, 0.56, 0.66], [55, 0, 0, -80]);
-  const introCharacterY = useTransform(smoothProgress, [0, 0.255, 0.275], [0, 0, -28]);
-  const statementCharacterY = useTransform(smoothProgress, [0.255, 0.275, 0.56, 0.66], [52, 0, 0, -54]);
   const lowerCloudY = useTransform(smoothProgress, [0, 0.66], [54, -118]);
   const lowerCloudX = useTransform(smoothProgress, [0, 0.66], [-42, 24]);
   const upperCloudY = useTransform(smoothProgress, [0, 0.66], [-42, 92]);
@@ -169,32 +165,12 @@ function StoryHero() {
             >
               <p>OPA</p>
               <h1>ME CHAMO EDUARDO</h1>
-            </motion.div>
-
-            <motion.img
-              className="story-character story-character--intro"
-              src={introCharacter}
-              alt="Ilustração de Eduardo"
-              draggable="false"
-              style={{ opacity: firstOpacity, y: introCharacterY }}
-            />
-
-            <motion.div
+            </motion.div>`r`n`r`n<motion.div
               className="story-scene story-scene--statement"
               style={{ opacity: secondOpacity, y: secondY }}
             >
               <p>Costumo falar que problemas<br />complexos têm soluções bem<br />simples.</p>
-            </motion.div>
-
-            <motion.img
-              className="story-character story-character--statement"
-              src={statementCharacter}
-              alt="Ilustração de Eduardo gesticulando"
-              draggable="false"
-              style={{ opacity: secondOpacity, y: statementCharacterY }}
-            />
-
-            <motion.img
+            </motion.div>`r`n`r`n<motion.img
               className="story-cloud story-cloud--bottom"
               src={cloud}
               alt=""
